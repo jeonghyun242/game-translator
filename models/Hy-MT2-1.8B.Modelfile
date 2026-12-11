@@ -1,0 +1,16 @@
+# Hy-MT2 1.8B용 Ollama 설정
+# Ollama가 이 모델 GGUF의 대화 템플릿을 잘못 변환해서(사용자/어시스턴트 표시가 빠지고 종료 토큰이 틀림)
+# 답을 끝없이 생성한다. 공식 chat_template.jinja대로 다시 지정한다. (7B는 자동 변환이 맞아서 필요 없음)
+#
+#   ollama pull hf.co/tencent/Hy-MT2-1.8B-GGUF:Q4_K_M
+#   ollama create hy-mt2-1.8b-fixed -f models/Hy-MT2-1.8B.Modelfile
+#   → 앱의 'Ollama 모델 이름'에 hy-mt2-1.8b-fixed 입력
+
+FROM hf.co/tencent/Hy-MT2-1.8B-GGUF:Q4_K_M
+TEMPLATE """<｜hy_begin▁of▁sentence｜>{{ if .System }}{{ .System }}<｜hy_place▁holder▁no▁3｜>{{ end }}<｜hy_User｜>{{ .Prompt }}<｜hy_Assistant｜>"""
+PARAMETER stop "<｜hy_place▁holder▁no▁2｜>"
+PARAMETER temperature 0
+PARAMETER top_p 0.6
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+PARAMETER num_predict 512

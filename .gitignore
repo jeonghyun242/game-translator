@@ -1,0 +1,7 @@
+.build/
+build/
+.swiftpm/
+.DS_Store
+# 게임 화면·대사는 저장소에 넣지 않는다
+screenshots/
+*.local.json
